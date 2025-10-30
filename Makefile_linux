@@ -1,0 +1,26 @@
+HDFEOS5_INC = /usr/local/include
+HDFINC = /usr/local/include
+HDFEOS_INC = /usr/local/include
+HDFEOS_LIB = /usr/local/lib
+HDFEOS5_LIB = /usr/local/lib
+HDFLIB = /usr/local/lib
+HDF5LIB = /usr/local/lib
+
+CONVERT_BIN = $(PWD)/bin/linux
+
+INC_PATH  = -I$(HDFEOS5_INC) -I$(HDFEOS_INC) -I$(HDFINC) -I$(HDF5INC) -I$(SZIPINC)
+
+LIBS      = $(HDFEOS_LIB)/libhdfeos.a $(HDFEOS_LIB)/libGctp.a $(HDFLIB)/libmfhdf.a $(HDFLIB)/libdf.a /usr/lib/x86_64-linux-gnu/libjpeg.a $(HDFEOS5_LIB)/libhe5_hdfeos.a $(HDF5LIB)/libhdf5_hl.a $(HDF5LIB)/libhdf5.a  /usr/lib/x86_64-linux-gnu/libz.a -lm
+
+#
+#        Application Targets and Dependencies
+#
+all:	$(CONVERT_BIN)/HEConvert
+
+clean:
+	/bin/rm *.o $(CONVERT_BIN)/HEConvert core
+
+#        Application link line
+#
+$(CONVERT_BIN)/HEConvert: convert.c
+	$(CC) $(CFLAGS) -DLINUX $(INC_PATH) convert.c -o $(CONVERT_BIN)/HEConvert $(LIBS)
